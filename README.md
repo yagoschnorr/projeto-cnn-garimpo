@@ -58,4 +58,30 @@ Eles estão na pasta compartilhada da equipe. Quem treina um modelo novo sobe o 
 
 ## Uso do modelo salvo
 
-Instruções para carregar o modelo recomendado e classificar uma imagem nova serão adicionadas ao fim do projeto.
+O modelo recomendado é o fine-tuning B da semente 43. A seção 11 do notebook gera os dois arquivos necessários em `modelos/`:
+
+- `modelo_escolhido.keras`
+- `classes.json`: classes, tamanho de entrada, ganho de brilho, pré-processamento e limiar
+
+A seção 12 carrega esses arquivos e classifica `resultados/imagem_externa.png` sem depender das outras células. Para classificar outra imagem, troque `CAMINHO_IMAGEM` e execute a seção. Fora do notebook:
+
+```python
+import json
+import tensorflow as tf
+from tensorflow import keras
+
+with open("modelos/classes.json", encoding="utf-8") as arquivo:
+    configuracao = json.load(arquivo)
+modelo = keras.models.load_model("modelos/modelo_escolhido.keras")
+
+imagem = tf.io.decode_png(tf.io.read_file("resultados/imagem_externa.png"), channels=3)
+imagem = tf.image.resize(imagem, configuracao["tamanho_entrada"])
+imagem = tf.minimum(imagem * configuracao["ganho_brilho"], 255)
+imagem = keras.applications.densenet.preprocess_input(imagem)
+
+probabilidade = float(tf.sigmoid(modelo.predict(imagem[None, ...]))[0, 0])
+classe = configuracao["nomes_classes"][int(probabilidade >= configuracao["limiar"])]
+print(classe, probabilidade)
+```
+
+A imagem precisa ser um recorte Sentinel-2 em cor verdadeira (B4, B3 e B2), de 128 × 128 pixels a 10 m, na mesma escala de brilho do dataset, sem realce. A conversão usada está descrita na seção 12.
