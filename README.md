@@ -58,7 +58,7 @@ Eles estão na pasta compartilhada da equipe. Quem treina um modelo novo sobe o 
 
 ## Uso do modelo salvo
 
-O modelo recomendado é o fine-tuning B da semente 43. A seção 11 do notebook gera os dois arquivos necessários em `modelos/`:
+O modelo recomendado é o fine-tuning A da semente 43. A seção 11 do notebook gera os dois arquivos necessários em `modelos/`:
 
 - `modelo_escolhido.keras`
 - `classes.json`: classes, tamanho de entrada, ganho de brilho, pré-processamento e limiar
