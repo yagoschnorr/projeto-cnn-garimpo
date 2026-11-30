@@ -1,11 +1,12 @@
-# Versões em que os modelos .keras foram treinados e salvos.
-# Em GPU NVIDIA no Linux ou WSL2, instale "tensorflow[and-cuda]==2.21.*" no lugar de tensorflow.
 # Python 3.11.
+# tensorflow e keras: versões em que os modelos .keras foram treinados e salvos.
+# Demais bibliotecas: versões da execução final do notebook.
+# Em GPU NVIDIA no Linux ou WSL2, instale "tensorflow[and-cuda]==2.21.*" no lugar de tensorflow.
 tensorflow==2.21.*
 keras==3.15.*
-# TODO: fixar as versões abaixo com "pip freeze" do ambiente do treino (Colab ou .venv).
-numpy
-pandas
-matplotlib
-scikit-learn
-kagglehub
+numpy==2.4.6
+pandas==3.1.1
+matplotlib==3.11.2
+scikit-learn==1.9.1
+kagglehub==1.0.3
+ipykernel==7.4.0
